@@ -1,32 +1,24 @@
 class Solution {
     public double myPow(double x, int n) {
-        
-        long N = n; 
-        
-        
-        if (N < 0) {
-            x = 1 / x;
-            N = -N;
+        if(n==0)return 1.0;
+        if(x==0)return 0.0;
+        if(x==1)return 1.0;
+        if(x==-1 && n%2 ==0)return 1.0;
+        if(x==-1 && n%2!=0)return -1.0;
+     long binForm=n;
+     if(binForm<0){
+      
+        binForm=-binForm;
+     }   
+     double ans=1.0;
+     while(binForm>0){
+        if((binForm & 1L)==1L){
+            ans*=x;
         }
-        
-        return helper(x, N);
-    }
+        x*=x;
+        binForm>>=1;
 
-    private double helper(double x, long n) {
-        if (n == 0) {
-            return 1.0;
-        }
-
-       
-        double half = helper(x, n / 2);
-        
-       
-        if (n % 2 == 0) {
-            return half * half;
-        } 
-       
-        else {
-            return half * half * x;
-        }
+     }
+     return (n < 0) ? (1.0 / ans) : ans;
     }
 }
