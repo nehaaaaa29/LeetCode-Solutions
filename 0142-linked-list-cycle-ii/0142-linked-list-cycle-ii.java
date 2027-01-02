@@ -10,34 +10,26 @@
  * }
  */
 public class Solution {
+    
     public ListNode detectCycle(ListNode head) {
-         if (head == null || head.next == null) {
-            return null; 
-        }
-    boolean flag=false;
-    ListNode slow=head;
-    ListNode fast=head;
-    while(fast !=null &&fast.next!=null){
-        slow=slow.next;
-        fast=fast.next.next;
-        if(slow==fast){
-            flag= true;
-            break;
-        }}
-        if(!flag){
+        if (head == null || head.next == null) {
             return null;
-            
         }
-        slow=head;
-       
-        while(slow !=fast){
-           
-            slow=slow.next;
-            fast=fast.next;
-
-
-        }
+    ListNode slow=head;
+        ListNode fast=head;
       
-  return slow;
-}
+        while(fast !=null && fast.next!=null){
+            slow=slow.next;
+            fast= fast.next.next;
+            if(slow==fast){
+                  ListNode entry=head;
+                while(entry != slow){
+                  entry = entry.next;
+                  slow=slow.next;
+                }
+                return entry;
+            }
+        }
+        return null;
+    }
 }
